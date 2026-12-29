@@ -30,8 +30,8 @@ export async function processImage(input: Buffer): Promise<ProcessedImage> {
   try {
     const base = open().rotate().toColourspace("srgb"); // apply the camera's orientation, then drop the EXIF data
     const [lg, sm] = await Promise.all([
-      base.clone().resize({ width: LARGE_SIDE, height: LARGE_SIDE, fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toBuffer({ resolveWithObject: true }),
-      base.clone().resize({ width: THUMB_SIDE, height: THUMB_SIDE, fit: "inside", withoutEnlargement: true }).webp({ quality: 75 }).toBuffer(),
+      base.clone().resize({ width: LARGE_SIDE, height: LARGE_SIDE, fit: "inside", withoutEnlargement: true }).webp({ quality: 75 }).toBuffer({ resolveWithObject: true }),
+      base.clone().resize({ width: THUMB_SIDE, height: THUMB_SIDE, fit: "inside", withoutEnlargement: true }).webp({ quality: 70 }).toBuffer(),
     ]);
     return { lg: lg.data, sm, width: lg.info.width, height: lg.info.height };
   } catch {

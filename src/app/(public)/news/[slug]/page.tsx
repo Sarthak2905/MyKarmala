@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/public/ad-slot";
+import { DetailPicture } from "@/components/shared/detail-picture";
 import { MediaImage } from "@/components/shared/media-image";
 import { ListingImage } from "@/components/shared/listing-image";
 import { toneFor } from "@/lib/business-display";
@@ -72,10 +73,7 @@ export default async function Page({ params }: Props) {
           <p className="mt-3 text-sm text-ink-soft">{s.authorName && <>{s.authorName} · </>}{s.publishedAt && <time dateTime={s.publishedAt}>{formatDate(s.publishedAt)}</time>}</p>
 
           {pictures.length > 0 && (
-            <div className="relative mt-6 aspect-video w-full overflow-hidden rounded-md bg-forest-50">
-              {/* The cover is the biggest thing on screen when the page opens, so it is the one picture that loads first. */}
-              <MediaImage src={pictures[0].url} alt={s.title} sizes="(min-width: 1024px) 66vw, 100vw" priority />
-            </div>
+            <div className="mt-6">{/* The cover is the biggest thing on screen when the page opens, so it is the one picture that loads first. */}<DetailPicture image={pictures[0]} alt={s.title} sizes="(min-width: 1024px) 66vw, 100vw" /></div>
           )}
 
           {s.summary && <p className="mt-6 text-lg font-medium leading-relaxed text-ink">{s.summary}</p>}

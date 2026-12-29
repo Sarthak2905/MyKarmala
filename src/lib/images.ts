@@ -19,7 +19,7 @@ export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // Vercel rejects request bodie
 export const MIN_IMAGE_SIDE = 100;
 export const MAX_INPUT_PIXELS = 40_000_000;
 export const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
-export const LARGE_SIDE = 1600;
+export const LARGE_SIDE = 1280;
 export const THUMB_SIDE = 480;
 
 export type ImageVariant = "lg" | "sm";

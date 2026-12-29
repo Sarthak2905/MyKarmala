@@ -125,17 +125,17 @@ describe("ImageUploader", () => {
 
 describe("ListingImage", () => {
   it("shows the small picture on cards and the large one on detail pages", () => {
-    const { container, rerender } = render(<ListingImage image={img("a")} alt="जेऊर किराणा" className="aspect-[4/3] w-full rounded-md" sizes="25vw" />);
+    const { container, rerender } = render(<ListingImage image={img("a")} alt="जेऊर किराणा" className="aspect-video w-full rounded-md" sizes="25vw" />);
     expect(screen.getByRole("img", { name: "जेऊर किराणा" })).toHaveAttribute("src", expect.stringContaining("sm.webp"));
-    expect(container.firstElementChild).toHaveClass("aspect-[4/3]", "w-full", "rounded-md"); // same size classes as the sample picture
-    rerender(<ListingImage image={img("a")} alt="जेऊर किराणा" variant="full" className="aspect-[16/9]" sizes="100vw" />);
+    expect(container.firstElementChild).toHaveClass("aspect-video", "w-full", "rounded-md"); // same size classes as the sample picture
+    rerender(<ListingImage image={img("a")} alt="जेऊर किराणा" variant="full" className="aspect-video" sizes="100vw" />);
     expect(screen.getByRole("img", { name: "जेऊर किराणा" })).toHaveAttribute("src", expect.stringContaining("lg.webp"));
   });
 
   it("falls back to the sample picture when there is no picture or no media address", () => {
-    const { rerender } = render(<ListingImage alt="x" className="aspect-[4/3]" sizes="25vw" />);
+    const { rerender } = render(<ListingImage alt="x" className="aspect-video" sizes="25vw" />);
     expect(screen.getByRole("img", { name: "नमुना चित्र" })).toBeInTheDocument();
-    rerender(<ListingImage image={img("a", { url: "", thumbUrl: "" })} alt="x" className="aspect-[4/3]" sizes="25vw" />);
+    rerender(<ListingImage image={img("a", { url: "", thumbUrl: "" })} alt="x" className="aspect-video" sizes="25vw" />);
     expect(screen.getByRole("img", { name: "नमुना चित्र" })).toBeInTheDocument();
   });
 });
@@ -172,10 +172,10 @@ describe("shrinkForUpload", () => {
     return size;
   }
 
-  it("shrinks a big photo to at most 1600 px and sends it as WebP", async () => {
+  it("shrinks a big photo to at most 1280 px and sends it as WebP", async () => {
     const size = stubCanvas(new Blob([new Uint8Array(300_000)], { type: "image/webp" }));
     const out = await shrinkForUpload(big());
-    expect([size.width, size.height]).toEqual([1600, 1200]);
+    expect([size.width, size.height]).toEqual([1280, 960]);
     expect(out.type).toBe("image/webp");
     expect(out.name).toBe("IMG_0001.webp");
     expect(out.size).toBe(300_000);

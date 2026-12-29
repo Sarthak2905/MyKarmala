@@ -3,6 +3,7 @@ import { placeText } from "@/lib/constants";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { DetailPicture } from "@/components/shared/detail-picture";
 import { MediaImage } from "@/components/shared/media-image";
 import { summarize } from "@/lib/business-display";
 import { rupee } from "@/lib/format";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
- const slug = decodeSlug((await params).slug);
+  const slug = decodeSlug((await params).slug);
   const data = await load(slug);
   if (!data) notFound();
   const { rental: r, related } = data;
@@ -65,12 +66,12 @@ export default async function Page({ params }: Props) {
         <article>
           {pictures.length > 0 && (
             <>
-              <div className="relative aspect-video w-full overflow-hidden rounded-md bg-forest-50"><MediaImage src={pictures[0].url} alt={r.title} sizes="(min-width: 1024px) 66vw, 100vw" priority /></div>
+              <DetailPicture image={pictures[0]} alt={r.title} sizes="(min-width: 1024px) 66vw, 100vw" />
               {pictures.length > 1 && (
                 <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4" aria-label="आणखी छायाचित्रे">
                   {pictures.slice(1).map((img, i) => (
                     <li key={img.key}>
-                      <a href={img.url} target="_blank" rel="noopener noreferrer" aria-label={`${r.title}, छायाचित्र ${i + 2} मोठे पहा`} className="relative block aspect-4/3w-hidden rounded-md bg-forest-50">
+                      <a href={img.url} target="_blank" rel="noopener noreferrer" aria-label={`${r.title}, छायाचित्र ${i + 2} मोठे पहा`} className="relative block aspect-4/3 overflow-hidden rounded-md bg-forest-50">
                         <MediaImage src={img.thumbUrl} alt={`${r.title} - छायाचित्र ${i + 2}`} sizes="(min-width: 640px) 16vw, 30vw" />
                       </a>
                     </li>

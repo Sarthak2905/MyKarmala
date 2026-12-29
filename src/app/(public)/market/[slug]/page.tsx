@@ -3,6 +3,7 @@ import { placeText } from "@/lib/constants";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { DetailPicture } from "@/components/shared/detail-picture";
 import { MediaImage } from "@/components/shared/media-image";
 import { detailRows, priceText } from "@/lib/classified-display";
 import { safeMapsUrl, telUrl, whatsappUrl } from "@/lib/links";
@@ -61,7 +62,7 @@ export default async function Page({ params }: Props) {
         <article>
           {pictures.length > 0 && (
             <>
-              <div className="relative aspect-video w-full overflow-hidden rounded-md bg-forest-50"><MediaImage src={pictures[0].url} alt={c.title} sizes="(min-width: 1024px) 66vw, 100vw" priority /></div>
+              <DetailPicture image={pictures[0]} alt={c.title} sizes="(min-width: 1024px) 66vw, 100vw" />
               {pictures.length > 1 && (
                 <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4" aria-label="आणखी छायाचित्रे">
                   {pictures.slice(1).map((img, i) => (

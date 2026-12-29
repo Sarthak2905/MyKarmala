@@ -18,15 +18,15 @@ const rejection = async (input: Buffer) => {
 };
 
 describe("processImage", () => {
-  it("makes a 1600 px WebP and a 480 px WebP from a big photo, keeping the shape", async () => {
+  it("makes a 1280 px WebP and a 480 px WebP from a big photo, keeping the shape", async () => {
     const out = await processImage(await jpeg(3200, 2400));
     const lg = await sharp(out.lg).metadata();
     const sm = await sharp(out.sm).metadata();
     expect(lg.format).toBe("webp");
     expect(sm.format).toBe("webp");
-    expect([lg.width, lg.height]).toEqual([1600, 1200]);
+    expect([lg.width, lg.height]).toEqual([1280, 960]);
     expect([sm.width, sm.height]).toEqual([480, 360]);
-    expect([out.width, out.height]).toEqual([1600, 1200]);
+    expect([out.width, out.height]).toEqual([1280, 960]);
   });
 
   it("never enlarges a small picture", async () => {

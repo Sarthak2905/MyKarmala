@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Clock, MapPin, MessageCircle, Phone, User } from "lucide-react";
 import { AdSlot } from "@/components/public/ad-slot";
 import { ListingImage } from "@/components/shared/listing-image";
+import { DetailPicture } from "@/components/shared/detail-picture";
 import { MediaImage } from "@/components/shared/media-image";
 import { toneFor } from "@/lib/business-display";
 import { isValidSlug, decodeSlug } from "@/lib/slug";
@@ -22,7 +23,7 @@ async function load(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
- const slug = decodeSlug((await params).slug);
+  const slug = decodeSlug((await params).slug);
   const data = await load(slug).catch(() => null);
   if (!data) return { title: "व्यवसाय सापडला नाही" };
   const { business: b } = data;
@@ -54,16 +55,16 @@ export default async function Page({ params }: Props) {
   const btn = "inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium";
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
-      <div className="mb-6"><AdSlot placement="sponsored_business" /></div>
+      <div className="mb-4 empty:hidden"><AdSlot placement="sponsored_business" /></div>
       <nav aria-label="Breadcrumb" className="text-sm text-ink-soft">
         <Link href="/businesses" className="hover:text-forest-800">स्थानिक व्यवसाय</Link> <span aria-hidden="true">/</span> <span className="text-ink">{b.name}</span>
       </nav>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
+      <div className="mt-4 grid gap-8 lg:mt-6 lg:grid-cols-[1fr_360px] lg:gap-10">
         <article>
-          <ListingImage image={b.images[0]} alt={b.name} tone={toneFor(b.slug)} variant="full" priority className="aspect-video w-full rounded-md" sizes="(min-width: 1024px) 66vw, 100vw" />
+          {b.images[0]?.url ? <DetailPicture image={b.images[0]} alt={b.name} sizes="(min-width: 1024px) 66vw, 100vw" /> : <ListingImage alt={b.name} tone={toneFor(b.slug)} className="aspect-video w-full max-h-60 rounded-md" sizes="(min-width: 1024px) 66vw, 100vw" />}
           {gallery.length > 0 && (
             <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4" aria-label="आणखी छायाचित्रे">
               {gallery.map((img, i) => (
@@ -75,7 +76,7 @@ export default async function Page({ params }: Props) {
               ))}
             </ul>
           )}
-          <p className="mt-5 text-sm font-semibold text-forest-600">{b.categoryName}</p>
+          <p className="mt-4 text-sm font-semibold text-forest-600">{b.categoryName}</p>
           <h1 className="mt-1 text-3xl font-bold text-forest-900 sm:text-4xl">{b.name}</h1>
           {b.description && <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-ink">{b.description}</p>}
         </article>

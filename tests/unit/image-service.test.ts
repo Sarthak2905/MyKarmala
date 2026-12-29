@@ -50,13 +50,13 @@ describe("uploadImage", () => {
   it("stores a large and a small WebP under a random key in the village's module folder", async () => {
     const out = await svc.uploadImage(admin, "businesses", { bytes: await photo(3000, 2000) });
     expect(out.key).toMatch(new RegExp(`^${V1}/businesses/[a-f0-9]{32}$`));
-    expect([out.width, out.height]).toEqual([1600, 1067]);
+    expect([out.width, out.height]).toEqual([1280, 853]);
     expect(out.url).toBe(`https://media.test/${out.key}/lg.webp`);
     expect(out.thumbUrl).toBe(`https://media.test/${out.key}/sm.webp`);
     expect([...storage.objects.keys()].sort()).toEqual([`${out.key}/lg.webp`, `${out.key}/sm.webp`]);
     const lg = storage.objects.get(`${out.key}/lg.webp`)!;
     expect(lg.contentType).toBe("image/webp");
-    expect(lg.metadata).toEqual({ width: "1600", height: "1067" });
+    expect(lg.metadata).toEqual({ width: "1280", height: "853" });
     expect((await sharp(lg.body).metadata()).format).toBe("webp");
   });
 
