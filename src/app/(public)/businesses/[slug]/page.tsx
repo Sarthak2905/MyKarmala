@@ -7,7 +7,7 @@ import { AdSlot } from "@/components/public/ad-slot";
 import { ListingImage } from "@/components/shared/listing-image";
 import { MediaImage } from "@/components/shared/media-image";
 import { toneFor } from "@/lib/business-display";
-import { isValidSlug } from "@/lib/slug";
+import { isValidSlug, decodeSlug } from "@/lib/slug";
 import { absoluteUrl, jsonLdString, metaDescription } from "@/lib/seo";
 import { safeMapsUrl, telUrl, whatsappUrl } from "@/lib/links";
 import { getBusinessDetail } from "@/server/public-businesses";
@@ -22,7 +22,7 @@ async function load(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+ const slug = decodeSlug((await params).slug);
   const data = await load(slug).catch(() => null);
   if (!data) return { title: "व्यवसाय सापडला नाही" };
   const { business: b } = data;
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const { slug } = await params;
+  const slug = decodeSlug((await params).slug);
   const data = await load(slug);
   if (!data) notFound();
   const { business: b, related } = data;
@@ -63,12 +63,12 @@ export default async function Page({ params }: Props) {
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
         <article>
-          <ListingImage image={b.images[0]} alt={b.name} tone={toneFor(b.slug)} variant="full" priority className="aspect-[16/9] w-full rounded-md" sizes="(min-width: 1024px) 66vw, 100vw" />
+          <ListingImage image={b.images[0]} alt={b.name} tone={toneFor(b.slug)} variant="full" priority className="aspect-video w-full rounded-md" sizes="(min-width: 1024px) 66vw, 100vw" />
           {gallery.length > 0 && (
             <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4" aria-label="आणखी छायाचित्रे">
               {gallery.map((img, i) => (
                 <li key={img.key}>
-                  <a href={img.url} target="_blank" rel="noopener noreferrer" aria-label={`${b.name}, छायाचित्र ${i + 2} मोठे पहा`} className="relative block aspect-[4/3] overflow-hidden rounded-md bg-forest-50">
+                  <a href={img.url} target="_blank" rel="noopener noreferrer" aria-label={`${b.name}, छायाचित्र ${i + 2} मोठे पहा`} className="relative block aspect-4/3 overflow-hidden rounded-md bg-forest-50">
                     <MediaImage src={img.thumbUrl} alt={`${b.name} - छायाचित्र ${i + 2}`} sizes="(min-width: 640px) 16vw, 30vw" />
                   </a>
                 </li>

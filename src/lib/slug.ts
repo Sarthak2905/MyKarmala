@@ -42,3 +42,13 @@ export async function generateUniqueSlug(
   const random = Math.random().toString(36).slice(2, 8);
   return `${slugify(base, MAX_SLUG_LENGTH - random.length - 1)}-${random}`;
 }
+
+/** A slug from the address bar. Marathi slugs can arrive percent-encoded ("%E0%A4..."), so decode them once; a broken escape gives "" (not found) instead of an error. */
+export function decodeSlug(raw: string): string {
+  if (!raw.includes("%")) return raw;
+  try {
+    return decodeURIComponent(raw).normalize("NFC");
+  } catch {
+    return "";
+  }
+}

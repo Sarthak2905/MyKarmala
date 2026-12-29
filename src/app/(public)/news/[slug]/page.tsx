@@ -8,7 +8,7 @@ import { toneFor } from "@/lib/business-display";
 import { formatDate } from "@/lib/format";
 import { absoluteUrl, jsonLdString, metaDescription } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { isValidSlug } from "@/lib/slug";
+import { isValidSlug, decodeSlug } from "@/lib/slug";
 import { getNewsDetail } from "@/server/public-news";
 
 export const revalidate = 60;
@@ -21,7 +21,7 @@ async function load(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const slug = decodeSlug((await params).slug);
   const data = await load(slug).catch(() => null);
   if (!data) return { title: "बातमी सापडली नाही", robots: { index: false } };
   const { story: s } = data;
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const { slug } = await params;
+  const slug = decodeSlug((await params).slug);
   const data = await load(slug);
   if (!data) notFound();
   const { story: s, related } = data;
@@ -72,7 +72,7 @@ export default async function Page({ params }: Props) {
           <p className="mt-3 text-sm text-ink-soft">{s.authorName && <>{s.authorName} · </>}{s.publishedAt && <time dateTime={s.publishedAt}>{formatDate(s.publishedAt)}</time>}</p>
 
           {pictures.length > 0 && (
-            <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-md bg-forest-50">
+            <div className="relative mt-6 aspect-video w-full overflow-hidden rounded-md bg-forest-50">
               {/* The cover is the biggest thing on screen when the page opens, so it is the one picture that loads first. */}
               <MediaImage src={pictures[0].url} alt={s.title} sizes="(min-width: 1024px) 66vw, 100vw" priority />
             </div>
