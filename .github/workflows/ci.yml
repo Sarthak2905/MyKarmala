@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      # Integration tests start an in-memory MongoDB. They skip themselves (and say so) if it cannot be downloaded.
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://example.com
+          MONGODB_URI: mongodb://localhost:27017/ci
+          AUTH_SECRET: ci-only-secret-ci-only-secret-ci-only-secret

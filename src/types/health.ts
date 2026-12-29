@@ -1,0 +1,34 @@
+import type { BusinessStatus } from "@/types/business";
+import type { ImageDTO } from "@/types/image";
+
+export type HealthDTO = {
+  id: string;
+  slug: string;
+  kind: string;
+  kindLabel: string;
+  name: string;
+  description: string;
+  address: string;
+  gaon: string;
+  mapsUrl: string;
+  phone: string;
+  whatsapp: string;
+  open24x7: boolean;
+  openingHours: string;
+  facilities: string[];
+  doctorName: string;
+  specialization: string;
+  schemes: string[];
+  ownerName: string;
+  tests: string[];
+  ambulanceType: string;
+  vehicleNumber: string;
+  driverName: string;
+  chargeType: string;
+  chargeNote: string;
+  images: ImageDTO[];
+  status: BusinessStatus;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
