@@ -81,14 +81,13 @@ describe("homepage: only the biggest picture is prioritised", () => {
 });
 
 describe("homepage states", () => {
-  it("with no stories it explains instead of showing fake news", () => {
-    render(<LeadStory news={home({ lead: null, side: [], more: [] })} />);
-    expect(screen.getByText(/अजून कोणत्याही बातम्या प्रसिद्ध झालेल्या नाहीत/)).toBeInTheDocument();
-    expect(screen.queryByRole("img")).toBeNull();
+   it("with no stories the lead section is left out completely", () => {
+    const { container } = render(<LeadStory news={home({ lead: null, side: [], more: [] })} />);
+    expect(container).toBeEmptyDOMElement();
   });
-  it("when the database failed it says so instead", () => {
-    render(<LeadStory news={home({ lead: null, side: [], more: [], failed: true })} />);
-    expect(screen.getByText(/सध्या दाखवता येत नाहीत/)).toBeInTheDocument();
+  it("when the database failed there is still no fake or empty section", () => {
+    const { container } = render(<LeadStory news={home({ lead: null, side: [], more: [], failed: true })} />);
+    expect(container).toBeEmptyDOMElement();
   });
   it("a lead story without any side stories or pictures still renders", () => {
     const { container } = render(<LeadStory news={home({ lead: story(1, { images: [], summary: "", authorName: "" }), side: [] })} />);

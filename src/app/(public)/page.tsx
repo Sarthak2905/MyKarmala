@@ -41,8 +41,9 @@ export default async function HomePage() {
         <ReadingBlock />
         <FarmBlock />
         <LeadStory news={news} priority={!banner} />
-        <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
-          <div className="grid content-start gap-14">
+        {/* Hidden completely when none of its parts has anything to show; the side column only takes space when it exists. */}
+        <div className="hidden gap-12 has-[section]:grid lg:has-[aside]:grid-cols-[1fr_320px]">
+          <div className="grid content-start gap-14 empty:hidden">
             <NewsList items={news.more} />
             <ServiceBlock />
           </div>
