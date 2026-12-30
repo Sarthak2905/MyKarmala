@@ -1,7 +1,7 @@
 import { preconnect } from "react-dom";
 import { mediaOrigin } from "@/lib/security-headers";
-import { TopStrip } from "@/components/public/top-strip";
 import { Header } from "@/components/public/header";
+import { TabStrip } from "@/components/public/tab-strip";
 import { BottomNav } from "@/components/public/bottom-nav";
 import { Footer } from "@/components/public/footer";
 
@@ -12,8 +12,8 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2">मजकुराकडे जा</a>
-      <TopStrip />
       <Header />
+      <TabStrip />
       <main id="main">{children}</main>
       <Footer />
       {/* Room under the footer so the phone bottom bar never covers the last lines. */}

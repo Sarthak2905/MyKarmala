@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { GaonFilter } from "@/components/shared/gaon-filter";
 import { BottomNav } from "@/components/public/bottom-nav";
-import { navLinks } from "@/lib/site";
 
 let path = "/";
 vi.mock("next/navigation", () => ({ usePathname: () => path }));
@@ -24,20 +23,26 @@ describe("GaonFilter", () => {
 describe("BottomNav", () => {
   it("has the raised post-an-ad button pointing to /advertise", () => {
     render(<BottomNav />);
-    expect(screen.getByRole("link", { name: /जाहिरात द्या/ })).toHaveAttribute("href", "/advertise");
+    expect(screen.getByRole("link", { name: /जाहिरात टाका/ })).toHaveAttribute("href", "/advertise");
   });
-  it("marks the current page", () => {
-    path = "/rentals/abc";
-    render(<BottomNav />);
-    expect(screen.getByRole("link", { name: /भाड्याने/ })).toHaveAttribute("aria-current", "page");
-  });
-  it("the 'more' sheet opens, lists every page and closes", () => {
+  it("links home, buy-sell, reading corner and news", () => {
     path = "/";
     render(<BottomNav />);
-    fireEvent.click(screen.getByRole("button", { name: /आणखी/ }));
-    const dialog = screen.getByRole("dialog");
-    for (const l of navLinks) expect(dialog.querySelector(`a[href="${l.href}"]`)).not.toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "बंद करा" }));
-    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("link", { name: /मुखपृष्ठ/ })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /विक्री साठी/ })).toHaveAttribute("href", "/market");
+    expect(screen.getByRole("link", { name: /कट्टा/ })).toHaveAttribute("href", expect.stringContaining("/news?category="));
+    expect(screen.getByRole("link", { name: /न्यूज/ })).toHaveAttribute("href", "/news");
+  });
+  it("marks the current page, and never marks the filtered reading-corner link", () => {
+    path = "/news/some-story";
+    render(<BottomNav />);
+    expect(screen.getByRole("link", { name: /न्यूज/ })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: /कट्टा/ })).not.toHaveAttribute("aria-current");
+  });
+  it("marks home only on the home page", () => {
+    path = "/market";
+    render(<BottomNav />);
+    expect(screen.getByRole("link", { name: /मुखपृष्ठ/ })).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: /विक्री साठी/ })).toHaveAttribute("aria-current", "page");
   });
 });

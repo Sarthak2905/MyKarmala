@@ -117,6 +117,7 @@ export const fakeModels = {
   HealthListing: new FakeModel(),
   Classified: new FakeModel(),
   ImportantContact: new FakeModel(),
+  HomeSlide: new FakeModel(),
   Advertisement: new FakeModel(),
   GoldRate: new FakeModel(),
 };

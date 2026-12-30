@@ -1,6 +1,6 @@
 import { Types } from "mongoose";
 import { FARM_CATEGORY_SLUGS, MARKET_CATEGORY_SLUGS } from "@/lib/constants";
-import { escapeRegex } from "@/lib/search";
+import { searchRegex } from "@/lib/search";
 import type { AdPaymentFilter, AdStatusFilter } from "@/lib/validations/advertisement";
 import type { AdminStatusFilter } from "@/lib/validations/business";
 import type { RentalSort } from "@/lib/validations/rental";
@@ -10,7 +10,7 @@ import type { RentalSort } from "@/lib/validations/rental";
 export type Filter = Record<string, unknown>;
 const village = (id: string) => new Types.ObjectId(id);
 const anyOf = (q: string, fields: string[]): Filter => {
-  const rx = new RegExp(escapeRegex(q), "i");
+  const rx = searchRegex(q);
   return { $or: fields.map((f) => ({ [f]: rx })) };
 };
 

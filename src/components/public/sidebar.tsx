@@ -19,7 +19,7 @@ export async function Sidebar() {
       ] as const)
     : [];
   return (
-    <aside className="grid content-start gap-10" aria-label="बाजूचे विभाग">
+    <aside className="grid items-start gap-10 md:grid-cols-2 lg:grid-cols-3" aria-label="आणखी माहिती">
       {rate && (
         <section aria-label="सोने-चांदी भाव">
           <SectionHeading title="सोने-चांदी भाव" href="/gold-rates" hrefLabel="तपशील" />

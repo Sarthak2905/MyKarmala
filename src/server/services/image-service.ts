@@ -25,6 +25,7 @@ const MODULE_PERMISSION: Record<ImageModule, Permission> = {
   advertisements: "advertisements:manage",
   health: "health:manage",
   classifieds: "classifieds:manage",
+  slides: "slides:manage",
 };
 export const UPLOADS_PER_WINDOW = 60; // per person, per 15 minutes (the shared limiter's window)
 

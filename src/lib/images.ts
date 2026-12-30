@@ -11,7 +11,7 @@ import type { ImageRef } from "@/types/image";
  */
 
 /** Modules that can have uploaded pictures. The orphan cleaner only looks inside these folders, so add a module here only after its records are counted in image-repository. */
-export const IMAGE_MODULES = ["businesses", "services", "news", "rentals", "advertisements", "health", "classifieds"] as const;
+export const IMAGE_MODULES = ["businesses", "services", "news", "rentals", "advertisements", "health", "classifieds", "slides"] as const;
 export type ImageModule = (typeof IMAGE_MODULES)[number];
 
 export const MAX_IMAGES_PER_ITEM = 10;

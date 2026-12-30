@@ -17,6 +17,7 @@ export const PERMISSIONS = [
   "health:manage",
   "classifieds:manage",
   "contacts:manage",
+  "slides:manage",
   "gold-rates:manage",
   "advertisements:manage",
   "users:manage",
@@ -25,7 +26,7 @@ export const PERMISSIONS = [
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
-const content: Permission[] = ["businesses:manage", "services:manage", "news:manage", "rentals:manage", "health:manage", "classifieds:manage", "contacts:manage", "gold-rates:manage"];
+const content: Permission[] = ["businesses:manage", "services:manage", "news:manage", "rentals:manage", "health:manage", "classifieds:manage", "contacts:manage", "slides:manage", "gold-rates:manage"];
 
 /**
  * Who can do what. Change it here only; every page and server action reads this map.

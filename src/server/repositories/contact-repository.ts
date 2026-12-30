@@ -2,7 +2,7 @@ import "server-only";
 import { Types } from "mongoose";
 import { connectDB } from "@/lib/db/connect";
 import { CONTACT_CATEGORIES } from "@/lib/constants";
-import { escapeRegex } from "@/lib/search";
+import { searchRegex } from "@/lib/search";
 import { ImportantContact } from "@/models";
 import type { Pagination } from "@/lib/pagination";
 import type { AdminContactQuery, ContactInput, PublicContactQuery } from "@/lib/validations/contact";
@@ -64,7 +64,7 @@ export async function listPublicContacts(villageId: string, query: PublicContact
 
 export async function listAdminContacts(villageId: string, query: AdminContactQuery, pg: Pagination): Promise<Paged<ContactDTO>> {
   await connectDB();
-  const rx = query.q ? new RegExp(escapeRegex(query.q), "i") : null;
+  const rx = query.q ? searchRegex(query.q) : null;
   const filter: Record<string, unknown> = {
     villageId: vid(villageId),
     status: query.status === "all" ? { $ne: "archived" } : query.status,

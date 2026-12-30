@@ -6,7 +6,7 @@ import { ChevronRight } from "lucide-react";
 
 const labels: Record<string, string> = {
   admin: "Admin", dashboard: "Dashboard", businesses: "Businesses", services: "Services", news: "News",
-  rentals: "Rentals", market: "Buy & Sell", health: "Health", contacts: "Important Contacts", advertisements: "Advertisements", "gold-rates": "Gold Rates", users: "Users",
+  rentals: "Rentals", market: "Buy & Sell", health: "Health", contacts: "Important Contacts", slides: "Home Slider", advertisements: "Advertisements", "gold-rates": "Gold Rates", users: "Users",
   settings: "Settings", "activity-logs": "Activity Logs", forbidden: "Access denied", categories: "Categories", new: "Add", edit: "Edit",
 };
 

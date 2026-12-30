@@ -16,6 +16,7 @@ export const LOG_AREAS = [
   { prefix: "health.", label: "Health" },
   { prefix: "classified.", label: "Buy & Sell" },
   { prefix: "contact.", label: "Important contacts" },
+  { prefix: "slide.", label: "Home slider" },
   { prefix: "rate.", label: "Gold rates" },
   { prefix: "ad.", label: "Advertisements" },
   { prefix: "user.", label: "Users" },

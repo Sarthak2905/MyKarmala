@@ -1,5 +1,5 @@
 import { Types } from "mongoose";
-import { escapeRegex } from "@/lib/search";
+import { searchRegex } from "@/lib/search";
 import type { AdminStatusFilter } from "@/lib/validations/business";
 import type { ServiceSort } from "@/lib/validations/service";
 
@@ -8,7 +8,7 @@ import type { ServiceSort } from "@/lib/validations/service";
 export type Filter = Record<string, unknown>;
 
 const textMatch = (q: string): Filter => {
-  const rx = new RegExp(escapeRegex(q), "i");
+  const rx = searchRegex(q);
   return { $or: [{ providerName: rx }, { description: rx }, { address: rx }, { serviceAreas: rx }] };
 };
 

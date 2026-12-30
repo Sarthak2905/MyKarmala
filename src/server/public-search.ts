@@ -1,5 +1,5 @@
 import "server-only";
-import { normalizeSearch } from "@/lib/search";
+import { matchesSearch, normalizeSearch } from "@/lib/search";
 import {
   parsePublicBusinessQuery,
 } from "@/lib/validations/business";
@@ -52,7 +52,6 @@ export async function searchAll(raw: string | undefined, gaon?: string): Promise
   if (!q) return null;
   const failed: string[] = [];
   const params = { q, ...(gaon ? { gaon } : {}) };
-  const needle = q.toLocaleLowerCase();
   const [rentals, market, farm, businesses, services, contacts, news] = await Promise.all([
     safe("rentals", failed, async () => (await getRentalListing(parsePublicRentalQuery(params))).items),
     safe("market", failed, async () => (await getClassifiedListing({ ...parsePublicClassifiedQuery(params), group: "market" })).items),
@@ -61,7 +60,7 @@ export async function searchAll(raw: string | undefined, gaon?: string): Promise
     safe("services", failed, async () => (await getServiceListing(parsePublicServiceQuery(params))).items),
     safe("contacts", failed, async () => {
       const all = await getContacts({ gaon: params.gaon });
-      return all.filter((c) => [c.name, c.categoryLabel, c.address].some((f) => f.toLocaleLowerCase().includes(needle)));
+      return all.filter((c) => [c.name, c.categoryLabel, c.address].some((f) => matchesSearch(f, q)));
     }),
     safe("news", failed, async () => (await getNewsListing(parsePublicNewsQuery({ q }))).items),
   ]);

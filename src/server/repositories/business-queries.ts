@@ -1,5 +1,5 @@
 import { Types } from "mongoose";
-import { escapeRegex } from "@/lib/search";
+import { searchRegex } from "@/lib/search";
 import type { AdminStatusFilter, BusinessSort } from "@/lib/validations/business";
 
 /** Pure query builders (no database), so the exact filters can be unit tested. */
@@ -7,7 +7,7 @@ import type { AdminStatusFilter, BusinessSort } from "@/lib/validations/business
 export type Filter = Record<string, unknown>;
 
 const textMatch = (q: string): Filter => {
-  const rx = new RegExp(escapeRegex(q), "i");
+  const rx = searchRegex(q);
   return { $or: [{ name: rx }, { area: rx }, { description: rx }, { address: rx }] };
 };
 

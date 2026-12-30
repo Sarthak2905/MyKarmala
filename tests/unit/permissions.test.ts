@@ -4,7 +4,7 @@ import { GRANTABLE_PERMISSIONS, PERMISSIONS, ROLES, can, isPermission, isRole, r
 // The full intended matrix, written out by hand so a change to rolePermissions has to be a conscious edit here too.
 const expected: Record<Role, Permission[]> = {
   super_admin: [...PERMISSIONS],
-  admin: ["dashboard:view", "businesses:manage", "services:manage", "news:manage", "rentals:manage", "health:manage", "contacts:manage", "classifieds:manage", "gold-rates:manage", "advertisements:manage"],
+  admin: ["dashboard:view", "businesses:manage", "services:manage", "news:manage", "rentals:manage", "health:manage", "contacts:manage", "slides:manage", "classifieds:manage", "gold-rates:manage", "advertisements:manage"],
   editor: ["dashboard:view", "news:manage"],
   ad_manager: ["dashboard:view", "advertisements:manage"],
 };

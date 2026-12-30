@@ -14,3 +14,4 @@ export { Session } from "./session";
 export { RateLimit } from "./rate-limit";
 export { PasswordReset } from "./password-reset";
 export { ImportantContact } from "./contact";
+export { HomeSlide } from "./home-slide";

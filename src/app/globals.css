@@ -12,6 +12,9 @@
   --color-forest-700: #a64106;
   --color-forest-800: #c24e08;
   --color-forest-900: #17245a;
+  --color-leaf-600: #2e7d32;
+  --color-leaf-800: #1b5e20;
+  --color-leaf-900: #144d19;
   --color-ink: #23282c;
   --color-ink-soft: #5b6368;
   --color-line: #ecdfd3;
@@ -22,22 +25,51 @@
   --font-sans: var(--font-hind), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1rem;
-  --shadow-card: 0 1px 2px rgb(23 36 90 / 0.06), 0 4px 14px rgb(23 36 90 / 0.05);
-  --shadow-lift: 0 2px 4px rgb(23 36 90 / 0.06), 0 12px 28px rgb(23 36 90 / 0.1);
+  --shadow-card:
+    0 1px 2px rgb(23 36 90 / 0.06), 0 4px 14px rgb(23 36 90 / 0.05);
+  --shadow-lift:
+    0 2px 4px rgb(23 36 90 / 0.06), 0 12px 28px rgb(23 36 90 / 0.1);
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 body {
   background: #fffdfb;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.3; font-weight: 700; }
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.3;
+  font-weight: 700;
+}
 
-:focus-visible { outline: 3px solid var(--color-forest-500); outline-offset: 2px; }
+:focus-visible {
+  outline: 3px solid var(--color-forest-500);
+  outline-offset: 2px;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Sideways-scrolling rows on phones: keep the swipe, hide the scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

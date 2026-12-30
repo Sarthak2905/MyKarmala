@@ -2,7 +2,7 @@ import "server-only";
 import { Types } from "mongoose";
 import { connectDB } from "@/lib/db/connect";
 import type { ImageModule } from "@/lib/images";
-import { Advertisement, Business, Classified, HealthListing, News, Rental, Service } from "@/models";
+import { Advertisement, Business, Classified, HealthListing, HomeSlide, News, Rental, Service } from "@/models";
 
 /**
  * Which picture keys are in use. Every model that stores pictures must be counted here, and its module
@@ -17,6 +17,7 @@ const MODELS = {
   advertisements: Advertisement,
   health: HealthListing,
   classifieds: Classified,
+  slides: HomeSlide,
 } satisfies Record<ImageModule, { exists: unknown; find: unknown }>;
 
 const oid = (id: string) => (/^[0-9a-f]{24}$/i.test(id) ? new Types.ObjectId(id) : null);

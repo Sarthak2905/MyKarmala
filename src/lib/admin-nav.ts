@@ -11,6 +11,7 @@ export const adminNav: NavItem[] = [
   { href: "/admin/market", label: "Buy & Sell", icon: "Tag", permission: "classifieds:manage" },
   { href: "/admin/health", label: "Health", icon: "HeartPulse", permission: "health:manage" },
   { href: "/admin/contacts", label: "Important Contacts", icon: "Phone", permission: "contacts:manage" },
+  { href: "/admin/slides", label: "Home Slider", icon: "Images", permission: "slides:manage" },
   { href: "/admin/advertisements", label: "Advertisements", icon: "Megaphone", permission: "advertisements:manage" },
   { href: "/admin/gold-rates", label: "Gold Rates", icon: "Coins", permission: "gold-rates:manage" },
   { href: "/admin/users", label: "Users", icon: "Users", permission: "users:manage" },
