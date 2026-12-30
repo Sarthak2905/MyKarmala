@@ -4,10 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Clock, MapPin, MessageCircle, Phone, User } from "lucide-react";
 import { AdSlot } from "@/components/public/ad-slot";
-import { ListingImage } from "@/components/shared/listing-image";
 import { DetailPicture } from "@/components/shared/detail-picture";
 import { MediaImage } from "@/components/shared/media-image";
-import { toneFor } from "@/lib/business-display";
 import { isValidSlug, decodeSlug } from "@/lib/slug";
 import { absoluteUrl, jsonLdString, metaDescription } from "@/lib/seo";
 import { safeMapsUrl, telUrl, whatsappUrl } from "@/lib/links";
@@ -64,7 +62,7 @@ export default async function Page({ params }: Props) {
 
       <div className="mt-4 grid gap-8 lg:mt-6 lg:grid-cols-[1fr_360px] lg:gap-10">
         <article>
-          {b.images[0]?.url ? <DetailPicture image={b.images[0]} alt={b.name} sizes="(min-width: 1024px) 66vw, 100vw" /> : <ListingImage alt={b.name} tone={toneFor(b.slug)} className="aspect-video w-full max-h-60 rounded-md" sizes="(min-width: 1024px) 66vw, 100vw" />}
+          {b.images[0]?.url && <DetailPicture image={b.images[0]} alt={b.name} sizes="(min-width: 1024px) 66vw, 100vw" />}
           {gallery.length > 0 && (
             <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4" aria-label="आणखी छायाचित्रे">
               {gallery.map((img, i) => (

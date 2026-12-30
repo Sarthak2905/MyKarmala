@@ -44,20 +44,7 @@ export async function Sidebar() {
         )}
       </section>
 
-      <AdSlot
-        placement="homepage_featured"
-        shape="box"
-        fallback={
-          <section aria-label="जाहिरात">
-            <div className="grid min-h-60 place-items-center rounded-md border border-dashed border-forest-300 bg-forest-50 p-6 text-center">
-              <div>
-                <p className="text-lg font-bold text-forest-900">तुमची जाहिरात येथे झळकू शकते</p>
-                <Link href="/advertise" className="mt-4 inline-block rounded-md bg-forest-800 px-4 py-2 text-sm font-medium text-white hover:bg-forest-700">जाहिरात द्या</Link>
-              </div>
-            </div>
-          </section>
-        }
-      />
+      <AdSlot placement="homepage_featured" shape="box" />
 
       <section aria-label="निवडक व्यवसाय">
         <SectionHeading title="निवडक व्यवसाय" href="/businesses" />

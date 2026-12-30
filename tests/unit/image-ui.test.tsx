@@ -127,16 +127,16 @@ describe("ListingImage", () => {
   it("shows the small picture on cards and the large one on detail pages", () => {
     const { container, rerender } = render(<ListingImage image={img("a")} alt="जेऊर किराणा" className="aspect-video w-full rounded-md" sizes="25vw" />);
     expect(screen.getByRole("img", { name: "जेऊर किराणा" })).toHaveAttribute("src", expect.stringContaining("sm.webp"));
-    expect(container.firstElementChild).toHaveClass("aspect-video", "w-full", "rounded-md"); // same size classes as the sample picture
+    expect(container.firstElementChild).toHaveClass("aspect-video", "w-full", "rounded-md");
     rerender(<ListingImage image={img("a")} alt="जेऊर किराणा" variant="full" className="aspect-video" sizes="100vw" />);
     expect(screen.getByRole("img", { name: "जेऊर किराणा" })).toHaveAttribute("src", expect.stringContaining("lg.webp"));
   });
 
-  it("falls back to the sample picture when there is no picture or no media address", () => {
-    const { rerender } = render(<ListingImage alt="x" className="aspect-video" sizes="25vw" />);
-    expect(screen.getByRole("img", { name: "नमुना चित्र" })).toBeInTheDocument();
+  it("draws nothing when there is no picture or no media address (no sample or demo image)", () => {
+    const { container, rerender } = render(<ListingImage alt="x" className="aspect-video" sizes="25vw" />);
+    expect(container).toBeEmptyDOMElement();
     rerender(<ListingImage image={img("a", { url: "", thumbUrl: "" })} alt="x" className="aspect-video" sizes="25vw" />);
-    expect(screen.getByRole("img", { name: "नमुना चित्र" })).toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
   });
 });
 
