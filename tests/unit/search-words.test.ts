@@ -32,3 +32,26 @@ describe("English-letter search", () => {
     expect(alternativesFor("zzz")).toEqual([]);
   });
 });
+
+describe("sounds-like search for names", () => {
+  it("finds a Marathi business from its name in English letters", () => {
+    expect(searchRegex("shubham").test("शुभम झेरॉक्स अँड जनरल स्टोअर्स")).toBe(true);
+    expect(searchRegex("shubham xerox general stores").test("शुभम झेरॉक्स अँड जनरल स्टोअर्स")).toBe(true);
+    expect(searchRegex("ganesh").test("श्री गणेश मेडिकल")).toBe(true);
+    expect(searchRegex("Swaraj").test("स्वराज ट्रॅक्टर")).toBe(true);
+    expect(searchRegex("patil").test("पाटील हॉस्पिटल")).toBe(true);
+    expect(searchRegex("sai").test("साई कृपा")).toBe(true);
+    expect(searchRegex("krushna").test("कृष्णा हॉटेल")).toBe(true);
+  });
+  it("does not find a name that sounds different", () => {
+    expect(searchRegex("shubham").test("गणेश मेडिकल")).toBe(false);
+    expect(searchRegex("ganesh").test("शुभम झेरॉक्स")).toBe(false);
+  });
+  it("leaves very short words and numbers alone", () => {
+    expect(searchRegex("ka").test("करमाळा")).toBe(false);
+    expect(searchRegex("744").test("Swaraj 744")).toBe(true);
+  });
+  it("is safe to put into a database query", () => {
+    expect(searchRegex("shubham").source).not.toMatch(/\\u/);
+  });
+});

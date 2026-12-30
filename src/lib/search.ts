@@ -1,3 +1,4 @@
+import { phoneticPattern } from "@/lib/search-phonetic";
 import { alternativesFor } from "@/lib/search-words";
 
 const MAX_SEARCH_LENGTH = 50;
@@ -17,19 +18,21 @@ export function normalizeSearch(input: unknown): string | undefined {
 /**
  * The pattern every search box uses. It matches what was typed, and also the other spelling of each known word:
  * "tractor" also finds "ट्रॅक्टर", "ghar" finds "घर", and Marathi finds listings written in English letters.
- * A word the dictionary does not know is matched exactly as typed, so nothing that worked before stops working.
+ * Names the dictionary does not know are matched by how they sound (see search-phonetic.ts); anything typed is always still matched exactly as typed, so nothing that worked before stops working.
  */
 export function searchRegex(q: string): RegExp {
   const words = q.split(" ");
   let changed = false;
   const parts = words.map((w) => {
-    const alts = alternativesFor(w);
-    if (alts.length === 0) return escapeRegex(w);
+    const alts = alternativesFor(w).map(escapeRegex);
+    const sounds = phoneticPattern(w);
+    if (alts.length === 0 && !sounds) return escapeRegex(w);
     changed = true;
-    return `(?:${[w, ...alts].map(escapeRegex).join("|")})`;
+    return `(?:${[escapeRegex(w), ...alts, ...(sounds ? [sounds] : [])].join("|")})`;
   });
   const whole = escapeRegex(q);
-  return new RegExp(changed ? `${whole}|${parts.join(" ")}` : whole, "i");
+  // Words of a name may have other words between them ("शुभम झेरॉक्स अँड जनरल स्टोअर्स" for "shubham xerox general stores"), so up to two are allowed in between.
+  return new RegExp(changed ? `${whole}|${parts.join("\\s+(?:\\S+\\s+){0,2}")}` : whole, "i");
 }
 
 /** Plain-text version of the same idea, for lists that are filtered in code instead of in the database. */
