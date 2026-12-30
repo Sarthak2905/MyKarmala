@@ -16,6 +16,13 @@ const form = (fields: Record<string, string>) => {
 };
 const valid = { name: "  जेऊर किराणा  ", categoryId: catId };
 
+  it("ignores invisible marks from copy-paste and accepts Marathi digits", () => {
+    expect(normalizePhone("\u202A9869324470\u202C")).toBe("9869324470");
+    expect(normalizePhone("98693\u200B24470")).toBe("9869324470");
+    expect(normalizePhone("\uFEFF+91 9869324470\u200F")).toBe("9869324470");
+    expect(normalizePhone("\u096F\u096E\u096C\u096F\u0969\u0968\u096A\u096A\u096D\u0966")).toBe("9869324470");
+  });
+
 describe("normalizePhone", () => {
   it.each([
     ["98765 43210", "9876543210"],

@@ -10,7 +10,10 @@ export const objectIdSchema = z.string({ error: "Invalid id" }).refine((v) => ty
 
 /** Accepts "98765 43210", "+91 98765-43210", "09876543210" and returns 10 digits. Empty stays empty. */
 export function normalizePhone(input: string): string {
-  const raw = input.replace(/[\s\-().]/g, "");
+  // Numbers copied from WhatsApp or the contacts app often carry invisible marks (zero-width and left-to-right characters), and Marathi keyboards type ०-९. Both are cleaned here.
+  const raw = input
+    .replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966))
+    .replace(/[\s\-().\u200B-\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF]/g, "");
   if (!raw) return "";
   if (/^\+91\d{10}$/.test(raw)) return raw.slice(3);
   if (/^91\d{10}$/.test(raw)) return raw.slice(2);
