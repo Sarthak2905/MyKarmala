@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { jsonLdString, absoluteUrl } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { AdView } from "@/components/public/ad-view";
@@ -33,18 +34,18 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <HeroSlider slides={slides} />
-      {/* Every block below leaves itself out completely when nothing has been added for it in admin. */}
+      {/* Every block below leaves itself out completely when nothing has been added in admin. Each one streams in on its own, so a slow block never holds the page back. */}
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-        <HomeTiles />
+        <Suspense fallback={<div className="h-72 animate-pulse rounded-2xl bg-gray-100" aria-hidden="true" />}><HomeTiles /></Suspense>
         {banner && <AdView ad={banner} />}
-        <NewListingsBlock />
+        <Suspense fallback={null}><NewListingsBlock /></Suspense>
         <TodayNews news={news} />
-        <BusinessBlock />
-        <ServiceBlock />
-        <FarmBlock />
-        <ReadingBlock />
-        <ContactsBlock />
-        <Sidebar />
+        <Suspense fallback={null}><BusinessBlock /></Suspense>
+        <Suspense fallback={null}><ServiceBlock /></Suspense>
+        <Suspense fallback={null}><FarmBlock /></Suspense>
+        <Suspense fallback={null}><ReadingBlock /></Suspense>
+        <Suspense fallback={null}><ContactsBlock /></Suspense>
+        <Suspense fallback={null}><Sidebar /></Suspense>
         <AdvertiseStrip />
       </div>
     </>
